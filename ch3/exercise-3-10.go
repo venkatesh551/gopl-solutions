@@ -5,6 +5,11 @@ import (
 	"fmt"
 )
 
+/*
+If string length is exactly divided by 3, then insert commas after every 3 digits except at the end
+Otherwise, skip the first few digits, whose size is len(s) % 3, then insert commas after 3 digits
+*/
+
 func comma(s string) string {
 
 	var buf bytes.Buffer
