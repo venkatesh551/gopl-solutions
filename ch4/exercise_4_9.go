@@ -14,17 +14,19 @@ import (
 
 func main() {
 
-	seen := make(map[string]int) // a set of strings
-	scanner := bufio.NewScanner(os.Stdin)
-	scanner.Split(bufio.ScanWords)
-	for scanner.Scan() {
-		word := scanner.Text()
-		seen[word]++
+	counts := make(map[string]int) // a set of strings
+
+	input := bufio.NewScanner(os.Stdin)
+	input.Split(bufio.ScanWords)
+
+	for input.Scan() {
+		word := input.Text()
+		counts[word]++
 	}
-	for word, count := range seen {
-		fmt.Printf("%s\t%d\n", word, count)
+	for k, v := range counts {
+		fmt.Printf("%s\t%d\n", k, v)
 	}
-	if err := scanner.Err(); err != nil {
+	if err := input.Err(); err != nil {
 		fmt.Fprintf(os.Stderr, "scan error: %v\n", err)
 		os.Exit(1)
 	}
